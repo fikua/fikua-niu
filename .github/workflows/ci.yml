@@ -36,7 +36,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: fikua/fikua-platform-ci-workflows/.github/workflows/image-release.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/image-release.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
     with:
       image: niu
       context: app
