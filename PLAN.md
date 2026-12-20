@@ -385,13 +385,12 @@ of the two in the org). Three workflows:
 | Workflow | Trigger | Does |
 |---|---|---|
 | `build.yml` | PR + push to main | `go vet`, `go test ./...`, `go build`; frontend lint if any |
-| `release.yml` | `release: [published]` | Multi-arch (`linux/amd64,linux/arm64`) build → **Docker Hub** `fikua/niu`, tags semver + latest + `sha-`, GHA cache |
+| `release.yml` | `release: [published]` | Multi-arch (`linux/amd64,linux/arm64`) build → **GHCR** `ghcr.io/fikua/niu`, tags semver + latest + `sha-`, GHA cache |
 | `deploy.yml` | `release: [published]` + `workflow_dispatch` | `cloudflared access ssh` → VPS, scp compose, `docker compose pull && up -d`, health poll, Traefik smoke test |
 
 **Organization secrets (verified names — these are `secrets.*`, NOT
 `vars.*`; no workflow in the org uses org variables):**
 
-- `DOCKER_USERNAME`, `DOCKER_TOKEN` — Docker Hub push
 - `VPS_SSH_PRIVATE_KEY` — SSH key
 - `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET` — Cloudflare Access
   service token for the SSH tunnel

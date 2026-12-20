@@ -15,7 +15,7 @@ the infra side.
 GitHub Release published
         │
         ▼
-release.yml  ──build + push──▶  docker.io/fikua/niu (multi-arch)
+release.yml  ──build + push──▶  ghcr.io/fikua/niu (multi-arch)
         │
         ▼
 deploy.yml   ──ssh (Cloudflare Access tunnel)──▶  VPS
@@ -52,7 +52,7 @@ not reach the app).
 1. Merge the change to `main` (build.yml runs `go vet` / `go test` /
    `go build` on every PR and push to `main`).
 2. Tag and publish a GitHub Release (`vX.Y.Z`, semver). This triggers:
-   - `release.yml` — builds and pushes `docker.io/fikua/niu` for
+   - `release.yml` — builds and pushes `ghcr.io/fikua/niu` for
      `linux/amd64,linux/arm64` tagged `vX.Y.Z`, `X.Y`, `X`, `latest`,
      and `sha-<short-sha>`.
    - `deploy.yml` — deploys to the `prd` GitHub environment. If the
@@ -79,7 +79,7 @@ There is no automatic rollback. To roll back to a previous image tag:
 1. GitHub UI -> Actions -> "Deploy Niu to VPS" -> Run workflow.
 2. Set `image_tag` to the previous known-good tag (e.g. `v1.2.2` or a
    `sha-xxxxxxx` tag from a prior successful `release.yml` run — check
-   the Docker Hub tags list or the Actions history for the last good
+   the GHCR package versions or the Actions history for the last good
    SHA).
 3. Confirm the health poll and smoke test pass against the rolled-back
    version.
