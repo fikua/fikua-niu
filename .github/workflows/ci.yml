@@ -41,6 +41,4 @@ jobs:
       image: niu
       context: app
       dockerfile: app/Dockerfile
-    secrets:
-      DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-      DOCKER_TOKEN: ${{ secrets.DOCKER_TOKEN }}
+      dockerhub: false
