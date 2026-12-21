@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: fikua/fikua-platform-ci-workflows/.github/workflows/codeql.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/codeql.yml@caf7ec885c904e054d4a84845a6d71bbdb2c402c  # v2.1.0
     with:
       languages: '["go", "actions"]'
       go-working-directory: app
