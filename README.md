@@ -67,6 +67,10 @@ Cloudflare. Desplegament automàtic en publicar una release de GitHub.
 
 Detall a [PLAN.md](PLAN.md) §5.
 
+## Llicència
+
+Propietària, amb el codi visible. Es pot llegir; qualsevol altre ús demana permís previ per escrit. Vegeu [LICENSE](LICENSE). Contacte: <hola@fikua.com>.
+
 ---
 
 Construït amb [Fikua SDD System](../fikua-sdd-system).
