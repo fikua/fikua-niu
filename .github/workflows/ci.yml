@@ -5,7 +5,7 @@ name: CI
 # X.Y.Z on every release (gh release create vX.Y.Z), once the tests pass.
 #
 # Deploying is not done here: fikua-platform-iac pins the version in the
-# project's compose.yaml and Dependabot there proposes each new X.Y.Z
+# project's compose.yaml and Renovate there merges each new X.Y.Z
 # (ADR 0019).
 on:
   push:
@@ -21,14 +21,14 @@ permissions:
 
 jobs:
   test:
-    uses: fikua/fikua-platform-ci-workflows/.github/workflows/go-ci.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/go-ci.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
     with:
       working-directory: app
       test-command: go test -count=1 ./...
 
   gitleaks:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
-    uses: fikua/fikua-platform-ci-workflows/.github/workflows/gitleaks.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/gitleaks.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
 
   release:
     needs: test
@@ -36,7 +36,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: fikua/fikua-platform-ci-workflows/.github/workflows/image-release.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/image-release.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
     with:
       image: niu
       context: app
